@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Talip Emineyi Seviyor mu?</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+text-align:center;
+
+background-image:url("foto.jpg");
+background-size:cover;
+background-position:center;
+overflow:hidden;
+}
+
+.container{
+background:rgba(255,255,255,0.85);
+padding:40px;
+border-radius:20px;
+}
+
+h1{
+font-size:40px;
+}
+
+button{
+font-size:20px;
+padding:15px 30px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+position:relative;
+}
+
+.evet{
+background:#4CAF50;
+color:white;
+}
+
+.hayir{
+background:#f44336;
+color:white;
+position:absolute;
+}
+
+#sonuc{
+margin-top:20px;
+font-size:26px;
+font-weight:bold;
+}
+
+.kalp{
+position:absolute;
+font-size:30px;
+animation:uc 3s linear forwards;
+}
+
+@keyframes uc{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-800px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Talip Emine'yi Seviyor mu?</h1>
+
+<button class="evet" onclick="kalpler()">Evet Seviyor</button>
+<button class="hayir" id="hayir">Hayır Sevmiyor</button>
+
+<div id="sonuc"></div>
+
+</div>
+
+<script>
+
+const hayir=document.getElementById("hayir");
+
+hayir.addEventListener("mouseover",function(){
+
+const x=Math.random()*window.innerWidth;
+const y=Math.random()*window.innerHeight;
+
+hayir.style.left=x+"px";
+hayir.style.top=y+"px";
+
+});
+
+
+function kalpler(){
+
+document.getElementById("sonuc").innerHTML=
+"Doğru cevap: Evet seviyor hem de çoooook ❤️";
+
+for(let i=0;i<100;i++){
+
+let kalp=document.createElement("div");
+kalp.className="kalp";
+kalp.innerHTML="❤️";
+
+kalp.style.left=Math.random()*window.innerWidth+"px";
+kalp.style.top=Math.random()*window.innerHeight+"px";
+
+document.body.appendChild(kalp);
+
+setTimeout(()=>{
+kalp.remove();
+},3000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
